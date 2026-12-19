@@ -2,7 +2,8 @@
 builder = "nixpacks"
 
 [deploy]
-startCommand = "java -jar target/torn-organised-crimes-manager.jar"
+# Memory caps keep Railway RAM (and cost) down; same settings as the other Railway services.
+startCommand = "java -Xms64m -Xmx384m -XX:+UseSerialGC -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=30 -XX:MaxMetaspaceSize=160m -XX:ReservedCodeCacheSize=64m -Xss512k -XX:+ExitOnOutOfMemoryError -jar target/torn-organised-crimes-manager.jar"
 restartPolicyType = "never"  # Important for cron jobs - don't restart on exit
 
 [environments.production]
